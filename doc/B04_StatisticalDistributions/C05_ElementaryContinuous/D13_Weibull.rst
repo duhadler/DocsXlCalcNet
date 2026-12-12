@@ -21,8 +21,9 @@ Weibull (Minimum-Type-III) distribution
 
 The Weibull distribution is a continuous probability distribution  with shape `a > 0`, scale `b > 0`, and the support interval `(0, +\infty)`.
 
-Examples can be found online in the ``DataXlCalcNet`` repository or in the corresponding local ``DataXlCalcNet`` folder for `Python <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D13_Weibull.py>`__, and `C\# <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A02_ExamplesCSharp/B04_StatisticalDistributions/C05_ElementaryContinuous/D13_Weibull.cs>`__. 
 See also Wikipedia :cite:p:`WikipediaDis25`, MathWorld :cite:p:`WolframDis25`, BoostMath :cite:p:`BoostDis25`, :cite:t:`CharfunDis25`, R (Statistical System) :cite:p:`RDis25`, :cite:t:`Ehrhardt2018` (3.9.33).
+
+Examples can be found online in the ``DataXlCalcNet`` repository or in the corresponding local folder for `Python <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D13_Weibull.py>`__, and `C\# <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A02_ExamplesCSharp/B04_StatisticalDistributions/C05_ElementaryContinuous/D13_Weibull.cs>`__. 
 
 
 
@@ -104,8 +105,7 @@ See also Wikipedia :cite:p:`WikipediaDis25`, MathWorld :cite:p:`WolframDis25`, B
 
 
 
-|newpage|
-
+|cr|
 
 .. py:class:: ctx.dist_weibull(a, b)
 
@@ -120,15 +120,24 @@ See also Wikipedia :cite:p:`WikipediaDis25`, MathWorld :cite:p:`WolframDis25`, B
 
 
 
+|newpage|
 
-
-|cr|
 
 .. method:: dist_weibull.pdf(x)
 
     Returns `\text{pdf}_X(x)`, the probability density function (pdf) of a random variable `X`, following a Weibull distribution:
 
     .. math:: \text{pdf}_X(x) = \frac{a}{x} \left(- \frac{x}{b}\right)^a \exp(-(x/b)^a).
+
+
+    The following function from `D13_Weibull.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D13_Weibull.py>`__ produces a plot of the probability density function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_pdf():
+            print('<H2 Title="demo_manual_plot_pdf()">')
+            gui_plot(ctx = dreal, target = 'pdf', a = [1, 1.5, 3], b = [2, 3, 4],  xlim = [0.0, 10])
+            print('</H2>')
 
 
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D13_Weibull/dreal_dist_weibull_pdf.*
@@ -141,7 +150,7 @@ See also Wikipedia :cite:p:`WikipediaDis25`, MathWorld :cite:p:`WolframDis25`, B
 
         >>> from xlcalcnet import *
         >>> a = 2; b = 3; x = 0.6; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_weibull(a, b).pdf(x)))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_weibull(a, b).pdf(x)))
             fpm:  0.128105258553643
             mpm:  0.1281052585536430945918947588430994514703962791623888762164586178414722872561093
             dpm:  0.12810525855364309459189475884309945147039627916238887621645861784147228725610929
@@ -167,6 +176,16 @@ See also Wikipedia :cite:p:`WikipediaDis25`, MathWorld :cite:p:`WolframDis25`, B
     .. math:: \text{cdf}_X(x) = 1 - \exp \left(- (x/b)^a\right) = -\text{expm1} \left(- (x/b)^a\right).
 
 
+    The following function from `D13_Weibull.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D13_Weibull.py>`__ produces a plot of the cumulative distribution function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_cdf():
+            print('<H2 Title="demo_manual_plot_cdf()">')
+            gui_plot(ctx = dreal, target = 'cdf', a = [1, 1.5, 3], b = [2, 3, 4],  xlim = [0.0, 10])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D13_Weibull/dreal_dist_weibull_cdf.*
         :width: 80 %
 
@@ -178,7 +197,7 @@ See also Wikipedia :cite:p:`WikipediaDis25`, MathWorld :cite:p:`WolframDis25`, B
 
         >>> from xlcalcnet import *
         >>> a = 2; b = 3; x = 0.6; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_weibull(a, b).cdf(x)))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_weibull(a, b).cdf(x)))
             fpm:  0.0392105608476768
             mpm:  0.039210560847676790560789308676754113972027906282083428376560366188957845579180276
             dpm:  0.039210560847676790560789308676754113972027906282083428376560366188957845579180276
@@ -203,6 +222,16 @@ See also Wikipedia :cite:p:`WikipediaDis25`, MathWorld :cite:p:`WolframDis25`, B
     .. math:: \text{sf}_X(x) = \exp \left(- (x/b)^a\right).
 
 
+    The following function from `D13_Weibull.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D13_Weibull.py>`__ produces a plot of the survival function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_sf():
+            print('<H2 Title="demo_manual_plot_sf()">')
+            gui_plot(ctx = dreal, target = 'sf', a = [1, 1.5, 3], b = [2, 3, 4],  xlim = [0.0, 10])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D13_Weibull/dreal_dist_weibull_sf.*
         :width: 80 %
 
@@ -211,7 +240,7 @@ See also Wikipedia :cite:p:`WikipediaDis25`, MathWorld :cite:p:`WolframDis25`, B
 
         >>> from xlcalcnet import *
         >>> a = 2; b = 3; x = 0.6; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_weibull(a, b).sf(x)))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_weibull(a, b).sf(x)))
             fpm:  0.960789439152323
             mpm:  0.96078943915232320943921069132324588602797209371791657162343963381104215442081972
             dpm:  0.96078943915232320943921069132324588602797209371791657162343963381104215442081972
@@ -236,6 +265,16 @@ See also Wikipedia :cite:p:`WikipediaDis25`, MathWorld :cite:p:`WolframDis25`, B
     .. math:: \text{hf}_X(x) = \frac{\text{pdf}_X(x)}{\text{sf}_X(x)} 
 
 
+    The following function from `D13_Weibull.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D13_Weibull.py>`__ produces a plot of the hazard function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_hf():
+            print('<H2 Title="demo_manual_plot_hf()">')
+            gui_plot(ctx = dreal, target = 'hf', a = [1, 1.5, 3], b = [2, 3, 4],  xlim = [0.0, 10])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D13_Weibull/dreal_dist_weibull_hf.*
         :width: 80 %
 
@@ -246,7 +285,7 @@ See also Wikipedia :cite:p:`WikipediaDis25`, MathWorld :cite:p:`WolframDis25`, B
 
         >>> from xlcalcnet import *
         >>> a = 2; b = 3; x = 0.6; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_weibull(a, b).hf(x)))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_weibull(a, b).hf(x)))
             fpm:  0.133333333333333
             mpm:  0.13333333333333333333333333333333333333333333333333333333333333333333333333333333
             dpm:  0.13333333333333333333333333333333333333333333333333333333333333333333333333333333
@@ -271,6 +310,16 @@ See also Wikipedia :cite:p:`WikipediaDis25`, MathWorld :cite:p:`WolframDis25`, B
     .. math:: \text{chf}_X(x) = -\log \left( \text{sf}_X(x) \right)
 
 
+    The following function from `D13_Weibull.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D13_Weibull.py>`__ produces a plot of the cumulative hazard function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_chf():
+            print('<H2 Title="demo_manual_plot_chf()">')
+            gui_plot(ctx = dreal, target = 'chf', a = [1, 1.5, 3], b = [2, 3, 4],  xlim = [0.0, 10])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D13_Weibull/dreal_dist_weibull_chf.*
         :width: 80 %
 
@@ -281,7 +330,7 @@ See also Wikipedia :cite:p:`WikipediaDis25`, MathWorld :cite:p:`WolframDis25`, B
 
         >>> from xlcalcnet import *
         >>> a = 2; b = 3; x = 0.6; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_weibull(a, b).chf(x)))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_weibull(a, b).chf(x)))
             fpm:  0.04
             mpm:  0.040000000000000000000000000000000000000000000000000000000000000000000000000000001
             dpm:  0.040000000000000000000000000000000000000000000000000000000000000000000000000000021
@@ -310,6 +359,16 @@ See also Wikipedia :cite:p:`WikipediaDis25`, MathWorld :cite:p:`WolframDis25`, B
     .. math:: \text{qtf}_X(q) =  b \cdot \left(- \text{log1p}(-q)\right)^{1/a}.
 
 
+    The following function from `D13_Weibull.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D13_Weibull.py>`__ produces a plot of the quantile function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_qtf():
+            print('<H2 Title="demo_manual_plot_qtf()">')
+            gui_plot(ctx = dreal, target = 'qtf', a = [1, 1.5, 3], b = [2, 3, 4], xlim = [0.0, 1.0])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D13_Weibull/dreal_dist_weibull_qtf.*
         :width: 80 %
 
@@ -321,7 +380,7 @@ See also Wikipedia :cite:p:`WikipediaDis25`, MathWorld :cite:p:`WolframDis25`, B
 
         >>> from xlcalcnet import *
         >>> a = 2; b = 3; q = 0.9; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_weibull(a, b).qtf(q)))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_weibull(a, b).qtf(q)))
             fpm:  4.55228138815544
             mpm:  4.5522813881554390525889171806496353721807437861307967928618226737881335803271355
             dpm:  4.5522813881554390525889171806496353721807437861307967928618226737881335803271355
@@ -346,6 +405,16 @@ See also Wikipedia :cite:p:`WikipediaDis25`, MathWorld :cite:p:`WolframDis25`, B
     .. math:: \text{isf}_X(q) =  b \cdot \left(- \log(q)\right)^{1/a}.
 
 
+    The following function from `D13_Weibull.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D13_Weibull.py>`__ produces a plot of the inverse survival function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_isf():
+            print('<H2 Title="demo_manual_plot_isf()">')
+            gui_plot(ctx = dreal, target = 'isf', a = [1, 1.5, 3], b = [2, 3, 4], xlim = [0.0, 1.0])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D13_Weibull/dreal_dist_weibull_isf.*
         :width: 80 %
 
@@ -356,7 +425,7 @@ See also Wikipedia :cite:p:`WikipediaDis25`, MathWorld :cite:p:`WolframDis25`, B
 
         >>> from xlcalcnet import *
         >>> a = 2; b = 3; q = 0.9; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_weibull(a, b).isf(q)))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_weibull(a, b).isf(q)))
             fpm:  0.973778537923504
             mpm:  0.97377853792350379108563653596129330817805103350069724643691420532177663138691542
             dpm:  0.97377853792350379108563653596129330817805103350069724643691420532177663138691544
@@ -388,7 +457,7 @@ See also Wikipedia :cite:p:`WikipediaDis25`, MathWorld :cite:p:`WolframDis25`, B
 
         >>> from xlcalcnet import *
         >>> a = 2; b = 3; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_weibull(a, b).mode()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_weibull(a, b).mode()))
             fpm:  2.12132034355964
             mpm:  2.1213203435596425732025330863145471178545078130654221097650196069860987176931606
             dpm:  2.1213203435596425732025330863145471178545078130654221097650196069860987176931606
@@ -417,7 +486,7 @@ See also Wikipedia :cite:p:`WikipediaDis25`, MathWorld :cite:p:`WolframDis25`, B
 
         >>> from xlcalcnet import *
         >>> a = 2; b = 3; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_weibull(a, b).median()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_weibull(a, b).median()))
             fpm:  2.49766383347309
             mpm:  2.4976638334730932690594939346856031428917665567933221875004873517022383055919139
             dpm:  2.4976638334730932690594939346856031428917665567933221875004873517022383055919139
@@ -448,7 +517,7 @@ See also Wikipedia :cite:p:`WikipediaDis25`, MathWorld :cite:p:`WolframDis25`, B
 
         >>> from xlcalcnet import *
         >>> a = 2; b = 3; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_weibull(a, b).mean()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_weibull(a, b).mean()))
             fpm:  2.65868077635827
             mpm:  2.6586807763582740409472512250117177741963241841835806923207116847793669268865483
             dpm:  2.6586807763582740409472512250117177741963241841835806923207116847793669268865483
@@ -479,7 +548,7 @@ See also Wikipedia :cite:p:`WikipediaDis25`, MathWorld :cite:p:`WolframDis25`, B
 
         >>> from xlcalcnet import *
         >>> a = 2; b = 3; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_weibull(a, b).variance()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_weibull(a, b).variance()))
             fpm:  1.93141652942297
             mpm:  1.9314165294229652134590523876211185105563688514060119028063746673074130858560298
             dpm:  1.9314165294229652134590523876211185105563688514060119028063746673074130858560296
@@ -508,7 +577,7 @@ See also Wikipedia :cite:p:`WikipediaDis25`, MathWorld :cite:p:`WolframDis25`, B
 
         >>> from xlcalcnet import *
         >>> a = 2; b = 3; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_weibull(a, b).stdev()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_weibull(a, b).stdev()))
             fpm:  1.38975412552831
             mpm:  1.3897541255283127287641395013837096100992989950968174157080697088333554311457096
             dpm:  1.3897541255283127287641395013837096100992989950968174157080697088333554311457095
@@ -539,7 +608,7 @@ See also Wikipedia :cite:p:`WikipediaDis25`, MathWorld :cite:p:`WolframDis25`, B
 
         >>> from xlcalcnet import *
         >>> a = 2; b = 3; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_weibull(a, b).skewness()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_weibull(a, b).skewness()))
             fpm:  0.631110657818938
             mpm:  0.63111065781893713819189935154422777984404220313471949765809458569292681961747372
             dpm:  0.63111065781893713819189935154422777984404220313471949765809458569292681961747367
@@ -569,7 +638,7 @@ See also Wikipedia :cite:p:`WikipediaDis25`, MathWorld :cite:p:`WolframDis25`, B
 
         >>> from xlcalcnet import *
         >>> a = 2; b = 3; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_weibull(a, b).kurtosis()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_weibull(a, b).kurtosis()))
             fpm:  3.24508930068762
             mpm:  3.2450893006876380628486604106197544154170667317892093617713376449336790454087416
             dpm:  3.2450893006876380628486604106197544154170667317892093617713376449336790454087432
@@ -597,7 +666,7 @@ See also Wikipedia :cite:p:`WikipediaDis25`, MathWorld :cite:p:`WolframDis25`, B
 
         >>> from xlcalcnet import *
         >>> a = 2; b = 3; gui.setdps(80)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_weibull(a, b).kurtosis_excess()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_weibull(a, b).kurtosis_excess()))
             fpm:  0.245089300687623
             mpm:  0.24508930068763806284866041061975441541706673178920936177133764493367904540874164
             dpm:  0.24508930068763806284866041061975441541706673178920936177133764493367904540874322
@@ -625,7 +694,7 @@ See also Wikipedia :cite:p:`WikipediaDis25`, MathWorld :cite:p:`WolframDis25`, B
 
         >>> from xlcalcnet import *
         >>> a = 2; b = 3; gui.setdps(60)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_weibull(a, b).support_lower_endpoint()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_weibull(a, b).support_lower_endpoint()))
             fpm:  2.2250738585072E-308
             mpm:  2.38256490488795107321616978173267452041519612555923978795502e-323228497
             dpm:  9E-999999999999999999
@@ -653,7 +722,7 @@ See also Wikipedia :cite:p:`WikipediaDis25`, MathWorld :cite:p:`WolframDis25`, B
 
         >>> from xlcalcnet import *
         >>> a = 2; b = 3; gui.setdps(60)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_weibull(a, b).support_upper_endpoint()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_weibull(a, b).support_upper_endpoint()))
             fpm:  1.79769313486232E+308
             mpm:  2.09857871646738769240435811688383907063809796547335262778665e+323228496
             dpm:  9E+999999999999999999
@@ -681,7 +750,7 @@ See also Wikipedia :cite:p:`WikipediaDis25`, MathWorld :cite:p:`WolframDis25`, B
 
         >>> from xlcalcnet import *
         >>> a = 2; b = 3; gui.setdps(60)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_weibull(a, b).range_lower_endpoint()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_weibull(a, b).range_lower_endpoint()))
             fpm:  0
             mpm:  0.0
             dpm:  0
@@ -709,7 +778,7 @@ See also Wikipedia :cite:p:`WikipediaDis25`, MathWorld :cite:p:`WolframDis25`, B
 
         >>> from xlcalcnet import *
         >>> a = 2; b = 3; gui.setdps(60)
-        >>> for ctx in gui.ctxlist_boost2_real: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_weibull(a, b).range_upper_endpoint()))
+        >>> for ctx in gui.ctxlist_dist: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_weibull(a, b).range_upper_endpoint()))
             fpm:  1.79769313486232E+308
             mpm:  2.09857871646738769240435811688383907063809796547335262778665e+323228496
             dpm:  9E+999999999999999999
@@ -739,6 +808,16 @@ See also Wikipedia :cite:p:`WikipediaDis25`, MathWorld :cite:p:`WolframDis25`, B
     .. math::   C_X(t) =  \int_{0}^{1} e^{itx} \text{pdf}_X(x) \mathrm{d} x, \quad \text{or} \quad C_X(t) = \sum_{n=0}^{\infty} \frac{(itb)^n}{n!} \Gamma(1+n/a), a \ge 1.
 
 
+    The following function from `D13_Weibull.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D13_Weibull.py>`__ produces a plot of the characteristic function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_c_x():
+            print('<H2 Title="demo_manual_plot_c_x()">')
+            gui_plot(ctx = fpm, target = 'c_x', a = [3], b = [4], tlim = [-2, 2])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D13_Weibull/fpm_dist_weibull_c_x.*
         :width: 80 %
 
@@ -748,11 +827,12 @@ See also Wikipedia :cite:p:`WikipediaDis25`, MathWorld :cite:p:`WolframDis25`, B
 
         >>> from xlcalcnet import *
         >>> a = 2; b = 3; t = 0.9; gui.setdps(35)
-        >>> for ctx in [fpm, mpm, dpm, gpm]: print(ctx.fmtname + ': ' + ctx.cplxctx.fmt(ctx.dist_weibull(a, b).c_x(t)))
+        >>> for ctx in gui.ctxlist_pm: print(ctx.fmtname + ': ' + ctx.cplxctx.fmt(ctx.dist_weibull(a, b).c_x(t)))
             fpm:  (-0.269590986128138, 0.386729241713728)
             mpm:  (-0.26959098612813788836814094239063051, 0.38672924171372837862809414522078294)
             dpm:  (-0.26959098612813788836814092656196726972197, 0.38672924171372837862809419014132414389323)
             gpm:  (-0.26959098612813788836814092656196726977, 0.38672924171372837862809419014132414411)
+            apm: ([-0.26959098612813788836814094239063051 +/- 5.51e-37], [0.38672924171372837862809414522078294 +/- 4.66e-36])
 
 
 
@@ -766,6 +846,16 @@ See also Wikipedia :cite:p:`WikipediaDis25`, MathWorld :cite:p:`WolframDis25`, B
     .. math:: M_X(t) =  \int_{0}^{1} e^{tx} \text{pdf}_X(x) \mathrm{d} x, \quad \text{or} \quad M_X(t) = \sum_{n=0}^{\infty} \frac{t^n b^n}{n!} \Gamma(1+n/a), a \ge 1.
 
 
+    The following function from `D13_Weibull.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D13_Weibull.py>`__ produces a plot of the moment generating function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_m_x():
+            print('<H2 Title="demo_manual_plot_m_x()">')
+            gui_plot(ctx = fpm, target = 'm_x', a = [1.0, 1.5, 3], b = [2, 3, 4], tlim = [-2, 0.7], ylim = [0, 10])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D13_Weibull/fpm_dist_weibull_m_x.*
         :width: 80 %
 
@@ -775,11 +865,12 @@ See also Wikipedia :cite:p:`WikipediaDis25`, MathWorld :cite:p:`WolframDis25`, B
 
         >>> from xlcalcnet import *
         >>> a = 2; b = 3; t = 0.1; gui.setdps(80)
-        >>> for ctx in [fpm, mpm, dpm, gpm]: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_weibull(a, b).m_x(t)))
+        >>> for ctx in gui.ctxlist_pm: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_weibull(a, b).m_x(t)))
             fpm:  1.31759902907531
             mpm:  1.3175990290753070993779143673898328878693018877941821061099066285234199069502044
             dpm:  1.3175990290753070993779143673898328878693018877941821061106024746923830823879637
             gpm:  1.317599029075307099377914367389832887869301887794182106110602474692383082387963702
+            apm: [1.3175990290753070993779143673898328878693018877941821061099066285234199069502044 +/- 3.99e-81]
 
 
 
@@ -793,6 +884,16 @@ See also Wikipedia :cite:p:`WikipediaDis25`, MathWorld :cite:p:`WolframDis25`, B
     .. math:: K_X(t) =  \log(M_X(t)).
 
 
+    The following function from `D13_Weibull.py <https://github.com/duhadler/DataXlCalcNet/blob/master/DataXlCalcNet/A01_ExamplesPython/B04_StatisticalDistributions/C05_ElementaryContinuous/D13_Weibull.py>`__ produces a plot of the cumulant generating function:
+
+    .. code-block:: python
+
+        def demo_manual_plot_k_x():
+            print('<H2 Title="demo_manual_plot_k_x()">')
+            gui_plot(ctx = fpm, target = 'k_x', a = [1.0, 1.5, 3], b = [2, 3, 4], tlim = [-2, 2], ylim = [-5, 10])
+            print('</H2>')
+
+
     .. image:: ../../_static/B04_StatisticalDistributions/C05_ElementaryContinuous/D13_Weibull/fpm_dist_weibull_k_x.*
         :width: 80 %
 
@@ -802,11 +903,12 @@ See also Wikipedia :cite:p:`WikipediaDis25`, MathWorld :cite:p:`WolframDis25`, B
 
         >>> from xlcalcnet import *
         >>> a = 2; b = 3; t = 0.1; gui.setdps(90)
-        >>> for ctx in [fpm, mpm, dpm, gpm]: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_weibull(a, b).k_x(t)))
+        >>> for ctx in gui.ctxlist_pm: print(ctx.fmtname + ': ' + ctx.fmt(ctx.dist_weibull(a, b).k_x(t)))
             fpm:  0.275811162992214
             mpm:  0.275811162992214407218071396110039401136885691689268515384874283464859550760741325727316982
             dpm:  0.275811162992214407218071396110039401136885691689268515385402400254268177817505912550612299
             gpm:  0.27581116299221440721807139611003940113688569168926851538540240025426817781750591255061230008
+            apm: [0.275811162992214407218071396110039401136885691689268515384874283464859550760741325727316985 +/- 5.01e-91]
 
 
 
@@ -815,7 +917,7 @@ See also Wikipedia :cite:p:`WikipediaDis25`, MathWorld :cite:p:`WolframDis25`, B
 
 
 
-|cr|
+|newpage|
 
 .. method:: dist_weibull.moments(k)
 
@@ -832,7 +934,7 @@ See also Wikipedia :cite:p:`WikipediaDis25`, MathWorld :cite:p:`WolframDis25`, B
         >>> from xlcalcnet import *
         >>> a = 2; b = 3; k=4; gui.setdps(70)
         >>> for i in range(1, k+1):
-        ...     for ctx in [fpm, mpm, dpm, gpm, apm]:
+        ...     for ctx in gui.ctxlist_pm:
         ...         mu = ctx.dist_weibull(a, b).moments(i)
         ...         print(ctx.fmtname + ', mu['+ str(i) + ']:', mu[i])
         ...     print()
@@ -862,7 +964,7 @@ See also Wikipedia :cite:p:`WikipediaDis25`, MathWorld :cite:p:`WolframDis25`, B
 
 
 
-|cr|
+|newpage|
 
 .. method:: dist_weibull.cumulants(k)
 
@@ -877,7 +979,7 @@ See also Wikipedia :cite:p:`WikipediaDis25`, MathWorld :cite:p:`WolframDis25`, B
         >>> from xlcalcnet import *
         >>> a = 2; b = 3; k=4; gui.setdps(70)
         >>> for i in range(1, k+1):
-        ...     for ctx in [fpm, mpm, dpm, gpm, apm]:
+        ...     for ctx in gui.ctxlist_pm:
         ...         kappa = ctx.dist_weibull(a, b).cumulants(k)
         ...         print(ctx.fmtname + ', kappa['+ str(i) + ']:', kappa[i])
         ...     print()
